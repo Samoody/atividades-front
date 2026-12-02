@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 1</title>
+</head>
+<body>
+
+  <h1 id="titulo">Minha primeira página</h1>
+  <button id="botao">Alterar título</button>
+  <button id="restaurar">Restaurar título</button>
+
+  <script>
+    const titulo = document.getElementById('titulo');
+    const botao = document.getElementById('botao');
+    const botaoRestaurar = document.getElementById('restaurar');
+
+    function alterarTitulo() {
+      titulo.textContent = 'Estou aprendendo DOM!';
+    }
+
+    function restaurarTitulo() {
+      titulo.textContent = 'Minha primeira página';
+    }
+
+    botao.addEventListener('click', alterarTitulo);
+    botaoRestaurar.addEventListener('click', restaurarTitulo);
+  </script>
+
+</body>
+</html>

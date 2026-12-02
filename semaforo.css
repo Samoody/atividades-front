@@ -1,0 +1,87 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 30px;
+  background-color: #f4f4f4;
+}
+
+h1 {
+  color: #222;
+}
+
+.semaforo {
+  width: 150px;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: #222;
+  border-radius: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.luz {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #3a3a3a;
+
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+#status {
+  min-height: 28px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #222;
+}
+
+.botoes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  background-color: #0066cc;
+}
+
+button:hover {
+  filter: brightness(0.9);
+}
+
+#btn-vermelho {
+  background-color: #d62828;
+}
+
+#btn-amarelo {
+  background-color: #f4b400;
+  color: #222;
+}
+
+#btn-verde {
+  background-color: #2a9d3f;
+}
+
+#btn-automatico {
+  background-color: #6a1b9a;
+}
+
+#btn-desligar {
+  background-color: #555;
+}
+
+a {
+  color: #0066cc;
+}

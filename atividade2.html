@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 2</title>
+
+  <link rel="stylesheet" href="atividade2.css">
+</head>
+<body>
+
+  <button id="vermelho">Vermelho</button>
+  <button id="verde">Verde</button>
+
+  <script>
+    const botaoVermelho = document.querySelector('#vermelho');
+    const botaoVerde = document.querySelector('#verde');
+
+    let vermelhoInvertido = false;
+    let verdeInvertido = false;
+
+    function inverterVermelho() {
+      vermelhoInvertido = !vermelhoInvertido;
+
+      if (vermelhoInvertido) {
+        botaoVermelho.style.backgroundColor = 'white';
+        botaoVermelho.style.color = 'red';
+      } else {
+        botaoVermelho.style.backgroundColor = 'red';
+        botaoVermelho.style.color = 'white';
+      }
+    }
+
+    function inverterVerde() {
+      verdeInvertido = !verdeInvertido;
+
+      if (verdeInvertido) {
+        botaoVerde.style.backgroundColor = 'white';
+        botaoVerde.style.color = 'green';
+      } else {
+        botaoVerde.style.backgroundColor = 'green';
+        botaoVerde.style.color = 'white';
+      }
+    }
+
+    botaoVermelho.addEventListener('click', inverterVermelho);
+    botaoVerde.addEventListener('click', inverterVerde);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Bônus — Semáforo com três luzes</title>
+
+  <link rel="stylesheet" href="semaforo.css">
+</head>
+<body>
+
+  <h1>Semáforo com três luzes</h1>
+
+  <div class="semaforo">
+    <div id="luz-vermelha" class="luz"></div>
+    <div id="luz-amarela" class="luz"></div>
+    <div id="luz-verde" class="luz"></div>
+  </div>
+
+  <p id="status">Semáforo desligado</p>
+
+  <div class="botoes">
+    <button id="btn-vermelho">Vermelho</button>
+    <button id="btn-amarelo">Amarelo</button>
+    <button id="btn-verde">Verde</button>
+    <button id="btn-automatico">Automático</button>
+    <button id="btn-desligar">Desligar</button>
+  </div>
+
+  <p><a href="index.html">Voltar ao menu</a></p>
+
+  <script>
+    const luzVermelha = document.getElementById('luz-vermelha');
+    const luzAmarela = document.getElementById('luz-amarela');
+    const luzVerde = document.getElementById('luz-verde');
+    const status = document.getElementById('status');
+    const botaoAutomatico = document.getElementById('btn-automatico');
+
+    const corApagada = '#3a3a3a';
+    const tempoTroca = 2000;
+
+    let intervaloAutomatico = null;
+    let indiceLuz = 0;
+
+    function apagarLuzes() {
+      luzVermelha.style.backgroundColor = corApagada;
+      luzVermelha.style.boxShadow = 'none';
+
+      luzAmarela.style.backgroundColor = corApagada;
+      luzAmarela.style.boxShadow = 'none';
+
+      luzVerde.style.backgroundColor = corApagada;
+      luzVerde.style.boxShadow = 'none';
+    }
+
+    function acenderLuz(luz, cor, mensagem) {
+      apagarLuzes();
+
+      luz.style.backgroundColor = cor;
+      luz.style.boxShadow = `0 0 30px ${cor}`;
+      status.textContent = mensagem;
+    }
+
+    function acenderVermelho() {
+      acenderLuz(luzVermelha, 'red', 'Sinal vermelho: pare');
+    }
+
+    function acenderAmarelo() {
+      acenderLuz(luzAmarela, 'gold', 'Sinal amarelo: atenção');
+    }
+
+    function acenderVerde() {
+      acenderLuz(luzVerde, 'limegreen', 'Sinal verde: siga');
+    }
+
+    function desligarSemaforo() {
+      pararAutomatico();
+      apagarLuzes();
+      status.textContent = 'Semáforo desligado';
+    }
+
+    function pararAutomatico() {
+      clearInterval(intervaloAutomatico);
+      intervaloAutomatico = null;
+      botaoAutomatico.textContent = 'Automático';
+    }
+
+    function proximaLuz() {
+      if (indiceLuz === 0) {
+        acenderVermelho();
+        indiceLuz = 1;
+      } else if (indiceLuz === 1) {
+        acenderVerde();
+        indiceLuz = 2;
+      } else {
+        acenderAmarelo();
+        indiceLuz = 0;
+      }
+    }
+
+    function alternarAutomatico() {
+      if (intervaloAutomatico !== null) {
+        pararAutomatico();
+        return;
+      }
+
+      indiceLuz = 0;
+      proximaLuz();
+      intervaloAutomatico = setInterval(proximaLuz, tempoTroca);
+      botaoAutomatico.textContent = 'Parar automático';
+    }
+
+    document.getElementById('btn-vermelho').addEventListener('click', function () {
+      pararAutomatico();
+      acenderVermelho();
+    });
+
+    document.getElementById('btn-amarelo').addEventListener('click', function () {
+      pararAutomatico();
+      acenderAmarelo();
+    });
+
+    document.getElementById('btn-verde').addEventListener('click', function () {
+      pararAutomatico();
+      acenderVerde();
+    });
+
+    document.getElementById('btn-automatico').addEventListener('click', alternarAutomatico);
+    document.getElementById('btn-desligar').addEventListener('click', desligarSemaforo);
+  </script>
+
+</body>
+</html>

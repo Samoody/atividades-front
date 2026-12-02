@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 7</title>
+
+  <link rel="stylesheet" href="atividade7.css">
+</head>
+<body>
+
+  <h2 id="status">MÁQUINA DESLIGADA</h2>
+  <div id="indicador"></div>
+
+  <button id="ligar">Ligar</button>
+  <button id="desligar">Desligar</button>
+  <button id="alternar">Alternar</button>
+
+  <script>
+    const textoStatus = document.getElementById('status');
+    const indicador = document.getElementById('indicador');
+
+    let maquinaLigada = false;
+
+    function atualizarMaquina() {
+      if (maquinaLigada) {
+        indicador.style.backgroundColor = 'green';
+        textoStatus.textContent = 'MÁQUINA LIGADA';
+      } else {
+        indicador.style.backgroundColor = 'red';
+        textoStatus.textContent = 'MÁQUINA DESLIGADA';
+      }
+    }
+
+    function ligar() {
+      maquinaLigada = true;
+      atualizarMaquina();
+    }
+
+    function desligar() {
+      maquinaLigada = false;
+      atualizarMaquina();
+    }
+
+    function alternar() {
+      maquinaLigada = !maquinaLigada;
+      atualizarMaquina();
+    }
+
+    document.getElementById('ligar').addEventListener('click', ligar);
+    document.getElementById('desligar').addEventListener('click', desligar);
+    document.getElementById('alternar').addEventListener('click', alternar);
+  </script>
+
+</body>
+</html>

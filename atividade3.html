@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 3</title>
+</head>
+<body>
+
+  <input id="nome" placeholder="Nome do aluno">
+  <button id="mostrar">Mostrar nome</button>
+  <button id="limpar">Limpar</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    const campoNome = document.getElementById('nome');
+    const botaoMostrar = document.getElementById('mostrar');
+    const botaoLimpar = document.getElementById('limpar');
+    const resultado = document.getElementById('resultado');
+
+    function mostrarNome() {
+      resultado.textContent = `Aluno: ${campoNome.value}`;
+    }
+
+    function limparTudo() {
+      campoNome.value = '';
+      resultado.textContent = '';
+    }
+
+    botaoMostrar.addEventListener('click', mostrarNome);
+    botaoLimpar.addEventListener('click', limparTudo);
+  </script>
+
+</body>
+</html>

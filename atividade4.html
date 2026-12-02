@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 4</title>
+</head>
+<body>
+
+  <p id="mensagem">Esta informação é importante!</p>
+  <button id="alternar">Esconder</button>
+
+  <script>
+    const mensagem = document.getElementById('mensagem');
+    const botaoAlternar = document.getElementById('alternar');
+
+    let visivel = true;
+
+    botaoAlternar.addEventListener('click', function () {
+      if (visivel) {
+        mensagem.style.display = 'none';
+        botaoAlternar.textContent = 'Mostrar';
+        visivel = false;
+      } else {
+        mensagem.style.display = 'block';
+        botaoAlternar.textContent = 'Esconder';
+        visivel = true;
+      }
+    });
+  </script>
+
+</body>
+</html>
